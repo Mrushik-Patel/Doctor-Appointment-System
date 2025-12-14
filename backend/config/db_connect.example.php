@@ -1,0 +1,16 @@
+<?php
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+
+$host = 'localhost';
+$db_name = 'appointment_system';
+$username = 'YOUR_USERNAME_HERE'; // e.g., root
+$password = 'YOUR_PASSWORD_HERE'; // e.g., empty or password
+
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$db_name", $username, $password);
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    echo "Connection Error: " . $e->getMessage();
+}
